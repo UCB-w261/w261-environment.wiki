@@ -6,6 +6,7 @@ If you're trying to pull the container in Windows and get a timeout error, resta
 
 I had a port conflict between hbase in the docker image and Sophos antivirus on my Mac, but seemed to be able to resolve it by mapping hbase to a different local port. Hopefully that doesn't create problems down the line, but it seems to work for now. Mentioning in case anybody else has a port conflict error when running docker-compose up.
 
-### ssh into the Docker
+### ssh into Docker
 
 How do I ssh into the Docker container once it's running?  `ssh 127.0.0.1:8022` gives me a "Could not resolve hostname" error, as does port 22, as does `ssh docker.w261:8022`  I applied the hostname mapping per the w261-environment repo.
+> I got to a bash shell with this. https://stackoverflow.com/questions/30172605/how-do-i-get-into-a-docker-container . It looks like the ssh daemon isn't enabled by default
