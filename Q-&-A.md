@@ -15,3 +15,15 @@ How do I ssh into the Docker container once it's running?  `ssh 127.0.0.1:8022` 
 
 In case anyone encounters this error while setting up docker environment: "ERROR: for w261-environment_quickstart.cloudera_1  Cannot create container for service quickstart.cloudera: b'Drive has not been shared'"
 > Solution is to go to docker settings -> Shared Drives and check the box against 'C' to enable sharing C drive between local and docker instance.
+
+### Enable Virtualization on Windows to install Docker
+
+If you are required to do so, it need to be done in BIOS:
+1. Figure out how to get into BIOS on your Windows machine (most likely by continuously pressing F1 after rebooting)
+2. Find Virtualization Technology item in one of the menus (sometimes it's in the Config Settings, sometimes it's in Security Settings) and enable it. 
+3. Reboot.
+
+### For Windows: Docker port binding issues
+
+_Error_: `driver failed programming external connectivity... Bind for 0.0.0.0:50070: unexpected error Permission denied`
+_Solution_: https://stackoverflow.com/questions/54217076/docker-port-bind-fails-why-a-permission-denied?rq=1#answer-55471778
