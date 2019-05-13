@@ -18,7 +18,7 @@ In case anyone encounters this error while setting up docker environment: "ERROR
 
 ### Enable Virtualization on Windows to install Docker
 
-If you are required to do so, it need to be done in BIOS:
+If you are required to do so, it needs to be done in BIOS:
 1. Figure out how to get into BIOS on your Windows machine (most likely by continuously pressing F1 after rebooting)
 2. Find Virtualization Technology item in one of the menus (sometimes it's in the Config Settings, sometimes it's in Security Settings) and enable it. 
 3. Reboot.
