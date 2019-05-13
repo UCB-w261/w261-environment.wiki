@@ -26,4 +26,5 @@ If you are required to do so, it need to be done in BIOS:
 ### For Windows: Docker port binding issues
 
 _Error_: `driver failed programming external connectivity... Bind for 0.0.0.0:50070: unexpected error Permission denied`
+
 _Solution_: https://stackoverflow.com/questions/54217076/docker-port-bind-fails-why-a-permission-denied?rq=1#answer-55471778
