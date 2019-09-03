@@ -28,3 +28,19 @@ If you are required to do so, it needs to be done in BIOS:
 _Error_: `driver failed programming external connectivity... Bind for 0.0.0.0:50070: unexpected error Permission denied`
 
 _Solution_: https://stackoverflow.com/questions/54217076/docker-port-bind-fails-why-a-permission-denied?rq=1#answer-55471778
+
+> This issue is due to ports reserved by Hyper-V. 
+```
+# Display the reserved ports ports. 
+netsh interface ipv4 show excludedportrange protocol=tcp
+
+# To free the ports, disable Hyper-V . Restart when prompted
+dism.exe /Online /Disable-Feature:Microsoft-Hyper-V
+
+#Reserve Ports
+netsh int ipv4 add excludedportrange protocol=tcp startport=50070 numberofports=1
+netsh int ipv4 add excludedportrange protocol=tcp startport=50075 numberofports=1
+
+#Enable Hyper-V
+dism.exe /Online /Enable-Feature:Microsoft-Hyper-V /All
+```
