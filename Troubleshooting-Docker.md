@@ -44,3 +44,11 @@ netsh int ipv4 add excludedportrange protocol=tcp startport=50075 numberofports=
 #Enable Hyper-V
 dism.exe /Online /Enable-Feature:Microsoft-Hyper-V /All
 ```
+
+### Docker on a droplet
+>My battle is over - finally connected to the class image. Again, for posterity:
+I am running on a droplet with Ubuntu 16.04.
+I installed docker via these instructions (https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-16-04).
+First error indicated that my docker-compose installation did not support version: '3' parameter in our docker-compose.yml file, so I changed to version: '2'
+The next error was ERROR: An HTTP request took too long to complete. Retry with --verbose to obtain debug information. and it turns out the tty: true parameter of the docker-compose.yml file needs to be turned to tty: false. For whatever reason (not sure if Ubuntu or PuTTY) it gets hung up on a specific line (I believe where the colored console output would have been a color it can't write [guessing]): docker/compose#3633
+Lastly, I ran in detached mode docker-compose up -d which at least expedited things, but also bypassed the console/color issue entirely.
