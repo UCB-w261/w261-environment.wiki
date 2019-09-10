@@ -1,0 +1,1 @@
+The only way to have a true Linux world in a Windows machine is by installing a WSL in PowerShell. I'm not an expert but I think as long as you have one of those shells (GitBash, et al), you will have to deal with some variations in the commands
