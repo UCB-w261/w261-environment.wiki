@@ -4,14 +4,15 @@ If you're trying to pull the container in Windows and get a timeout error, resta
 
 ### Docker container exited with code 139 on Windows
 If you're using Windows 10 build 2004+, you'll need to modify your `.wslconfig` file. Steps:
-1. Create or open the following file: `%USERPROFILE%/.wslconfig`
-2. Add the following code to the file:
+1. Open the following location in Windows Explorer (`WIN+E`) `%USERPROFILE%`
+2. Create the following file if it does not already exist: `.wslconfig`
+3. Add the following code to the file:
 ```ini
 [wsl2]
 kernelCommandLine = vsyscall=emulate
 ```
-3. Save and close the file
-4. Restart the computer
+4. Save and close the file
+5. Restart the computer
 
 ### Docker port conflict
 
