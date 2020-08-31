@@ -2,6 +2,17 @@
 
 If you're trying to pull the container in Windows and get a timeout error, restart Docker.  Error response from daemon: Get https://registry-1.docker.io/v2/: net/http: request canceled while waiting for connection (Client.Timeout exceeded while awaiting headers) https://forums.docker.com/t/error-response-from-daemon-get-https-registry-1-docker-io-v2/23741/12
 
+### Docker container exited with code 139 on Windows
+If you're using Windows 10 build 2004+, you'll need to modify your `.wslconfig` file. Steps:
+1. Create or open the following file: `%USERPROFILE%/.wslconfig`
+2. Add the following code to the file:
+```
+[wsl2]
+kernelCommandLine = vsyscall=emulate
+```
+3. Save and close the file
+4. Restart the computer
+
 ### Docker port conflict
 
 I had a port conflict between hbase in the docker image and Sophos antivirus on my Mac, but seemed to be able to resolve it by mapping hbase to a different local port. Hopefully that doesn't create problems down the line, but it seems to work for now. Mentioning in case anybody else has a port conflict error when running docker-compose up.
