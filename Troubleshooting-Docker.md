@@ -6,7 +6,7 @@ If you're trying to pull the container in Windows and get a timeout error, resta
 If you're using Windows 10 build 2004+, you'll need to modify your `.wslconfig` file. Steps:
 1. Create or open the following file: `%USERPROFILE%/.wslconfig`
 2. Add the following code to the file:
-```
+```ini
 [wsl2]
 kernelCommandLine = vsyscall=emulate
 ```
@@ -41,7 +41,7 @@ _Error_: `driver failed programming external connectivity... Bind for 0.0.0.0:50
 _Solution_: https://stackoverflow.com/questions/54217076/docker-port-bind-fails-why-a-permission-denied?rq=1#answer-55471778
 
 > This issue is due to ports reserved by Hyper-V. 
-```
+```cmd
 # Display the reserved ports ports. 
 netsh interface ipv4 show excludedportrange protocol=tcp
 
