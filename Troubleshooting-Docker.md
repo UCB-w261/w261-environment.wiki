@@ -4,7 +4,8 @@ If you're trying to pull the container in Windows and get a timeout error, resta
 
 ### Docker container exited with code 139 on Windows
 If you're using Windows 10 build 2004+, you'll need to modify your `.wslconfig` file. Steps:
-1. Open the following location in Windows Explorer (`WIN+E`) `%USERPROFILE%`
+1. Open the following location in Windows Explorer (`WIN+E`): `%USERPROFILE%`
+    * Note: `%USERPROFILE%` is equivalent to `C:\Users\<your user name>`
 2. Create the following file if it does not already exist: `.wslconfig`
 3. Add the following code to the file:
 ```ini
