@@ -3,17 +3,24 @@
 If you're trying to pull the container in Windows and get a timeout error, restart Docker.  Error response from daemon: Get https://registry-1.docker.io/v2/: net/http: request canceled while waiting for connection (Client.Timeout exceeded while awaiting headers) https://forums.docker.com/t/error-response-from-daemon-get-https-registry-1-docker-io-v2/23741/12
 
 ### Docker container exited with code 139 on Windows
-If you're using Windows 10 build 2004+, you'll need to modify your `.wslconfig` file. Steps:
+
+This is caused by Docker not being able to effectively communicate with the Windows Subsystem for Linux (WSL) in Windows 10 build 2004+
+
+You'll need to modify your `.wslconfig` file. Steps:
 1. Open the following location in Windows Explorer (`WIN+E`): `%USERPROFILE%`
     * Note: `%USERPROFILE%` is equivalent to `C:\Users\<your user name>`
 2. Create the following file if it does not already exist: `.wslconfig`
 3. Add the following code to the file:
-```ini
+``` ini
 [wsl2]
 kernelCommandLine = vsyscall=emulate
 ```
 4. Save and close the file
-5. Restart the computer
+5. In Powershell run the following to fully cycle wsl
+``` powershell
+wsl --shutdown
+wsl reboot
+```
 
 ### Docker port conflict
 
@@ -43,17 +50,24 @@ _Error_: `driver failed programming external connectivity... Bind for 0.0.0.0:50
 _Solution_: https://stackoverflow.com/questions/54217076/docker-port-bind-fails-why-a-permission-denied?rq=1#answer-55471778
 
 > This issue is due to ports reserved by Hyper-V. 
+
 ```cmd
 # Display the reserved ports ports. 
 netsh interface ipv4 show excludedportrange protocol=tcp
+```
 
+```cmd
 # To free the ports, disable Hyper-V . Restart when prompted
 dism.exe /Online /Disable-Feature:Microsoft-Hyper-V
+```
 
+```cmd
 #Reserve Ports
 netsh int ipv4 add excludedportrange protocol=tcp startport=50070 numberofports=1
 netsh int ipv4 add excludedportrange protocol=tcp startport=50075 numberofports=1
+```
 
+```cmd
 #Enable Hyper-V
 dism.exe /Online /Enable-Feature:Microsoft-Hyper-V /All
 ```
